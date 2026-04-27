@@ -1,0 +1,3 @@
+{"event":"boot","firmware":"0.1.0"}
+{"uptime_ms":2000,"state":"measuring","sensor_ok":true,"sample_count":1,"error_count":0,"raw":{"temperature_c":24.50,"humidity_pct":55.00},"filtered":{"temperature_c":24.50,"humidity_pct":55.00},"comfort":"comfortable","dew_point_c":14.86}
+{"uptime_ms":4000,"state":"measuring","sensor_ok":true,"sample_count":2,"error_count":0,"raw":{"temperature_c":25.00,"humidity_pct":56.00},"filtered":{"temperature_c":24.62,"humidity_pct":55.25},"comfort":"comfortable","dew_point_c":15.10}

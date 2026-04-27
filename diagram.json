@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Wang Bo",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -76.5, "left": -148.2, "attrs": { "temperature": "24.5", "humidity": "55" } },
+    { "type": "board-ssd1306", "id": "oled", "top": 112.5, "left": -172.6, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-led", "id": "status_led", "top": -32.4, "left": 177.8, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "led_resistor", "top": -23.9, "left": 130.45, "attrs": { "value": "220" } },
+    { "type": "wokwi-pushbutton", "id": "reset_button", "top": 101.4, "left": 183.8, "attrs": { "color": "blue", "label": "RESET" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:SDA", "esp:15", "green", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "oled:VCC", "esp:3V3", "red", [] ],
+    [ "oled:GND", "esp:GND.2", "black", [] ],
+    [ "oled:SCL", "esp:22", "green", [] ],
+    [ "oled:SDA", "esp:21", "green", [] ],
+    [ "esp:2", "led_resistor:1", "green", [] ],
+    [ "led_resistor:2", "status_led:A", "green", [] ],
+    [ "status_led:C", "esp:GND.1", "black", [] ],
+    [ "reset_button:1.l", "esp:13", "blue", [] ],
+    [ "reset_button:2.l", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
